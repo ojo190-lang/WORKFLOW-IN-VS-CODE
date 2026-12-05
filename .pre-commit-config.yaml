@@ -1,0 +1,25 @@
+repos:
+  - repo: local
+    hooks:
+      - id: warm-cache
+        name: warm-cache
+        entry: ./scripts/warm.sh
+        language: system
+        pass_filenames: false
+        always_run: true
+        stages: [pre-commit]
+  # sprawdź aktualny tag ruff na GitHubie przed install
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.16.1
+    hooks:
+      - id: ruff-check
+        args: [--fix]
+      - id: ruff-format
+  - repo: local
+    hooks:
+      - id: eslint
+        name: eslint
+        entry: npx eslint --max-warnings=0
+        language: system
+        types_or: [javascript, jsx, ts, tsx]
+        stages: [pre-commit]
